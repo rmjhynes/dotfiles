@@ -23,3 +23,11 @@ for item in $(find . -mindepth 1); do
     ln -sfv "$DOTFILES_REX_DIR/$item_path" "$REX_CONFIG_DIR/$item_path"
   fi
 done
+
+# Reload rex config so the server picks up the symlinked files
+if command -v rex &>/dev/null; then
+  echo "Reloading rex configuration..."
+  rex config reload
+else
+  echo "rex not installed; skipping rex configuration reload."
+fi
