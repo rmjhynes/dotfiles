@@ -13,6 +13,7 @@ rm -rf $HOME/.zshrc \
   $XDG_CONFIG_HOME/ghostty/config \
   $XDG_CONFIG_HOME/htop/htoprc \
   $XDG_CONFIG_HOME/nvim \
+  $XDG_CONFIG_HOME/rex \
   $XDG_CONFIG_HOME/gh/config.yml \
   $XDG_CONFIG_HOME/starship.toml
 
@@ -51,6 +52,9 @@ mkdir -p $HOME/.claude && ln -sfv $HOME/dotfiles/AGENTS.md $HOME/.claude/CLAUDE.
 
 # Create symlinks for all files in nvim directory in script nvim_symlinks.sh
 zsh "$SCRIPT_DIR/nvim_symlinks.sh"
+
+# Create symlinks for all files in rex directory in script rex_symlinks.sh
+zsh "$SCRIPT_DIR/rex_symlinks.sh"
 
 echo "Symlinks created."
 
